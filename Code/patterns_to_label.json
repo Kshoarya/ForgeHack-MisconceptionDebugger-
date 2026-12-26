@@ -1,0 +1,458 @@
+[
+  {
+    "pattern": "5f04689990",
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "seen": 19,
+    "call": "search(3, (1, 3))",
+    "actual": "2",
+    "expected": "1",
+    "example_codes": [
+      "def search(x, seq):\n    if seq == () or seq == []:\n        return 0\n    else:\n        for i, elem in enumerate(seq):\n            if x <= elem:\n                return i\n            elif x >= seq[len(seq)-1]:\n                return len(seq)",
+      "def search(x, seq):\n    if len(seq)==0:\n        return 0\n    elif x <= seq[0]:\n        return 0\n    elif x >= seq[-1]:\n        return len(seq)\n    else:\n        for i in range(0, len(seq)-1):\n            if seq[i] <= x <= seq[i+1]:\n                return i+1",
+      "def search(x, seq):\n    if seq == () or seq == []:\n        return 0\n    elif x <= seq[0]:\n        return 0\n    elif x >= seq[len(seq)-1]:\n        return len(seq)\n    else:\n        for i, elem in enumerate(seq):\n            if elem <= x <= seq[i+1]:\n                return i+1",
+      "def search(x, seq):\n    if list(seq) == []:\n        return 0\n    elif seq == ():\n        return 0\n    else:\n        for element in seq:\n            if x <= element:\n                return list(seq).index(element)\n            elif x >= max(seq):\n                return (list(seq).index(max(seq)))+1",
+      "def search(x, seq):\n    if list(seq) == []:\n        return 0\n    else:\n        for element in seq:\n            if x <= element:\n                return list(seq).index(element)\n            elif x == element:\n                return (list(seq).index(element))-1\n            elif x >= max(seq):\n                return (list(seq).index(max(seq)))+1"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that a number equal to the last item should go after it?",
+    "explanation": "Here x is the same as the last item. Your check for going at the end also accepts an equal number, so your code returned the length."
+  },
+  {
+    "pattern": "092bd804b7",
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "seen": 16,
+    "call": "search(2, (1, 3))",
+    "actual": "2",
+    "expected": "1",
+    "example_codes": [
+      "def search(x, seq):\n    for i in range(len(seq)):\n        if x<= seq[i]:\n            return i\n        return len(seq)",
+      "def search(x,seq):\n    for i,elem in enumerate(seq):\n        if x <= elem:\n            return i\n        else:\n            return len(seq)",
+      "def search(x, seq):\n    \"\"\" Takes in a value x and a sorted sequence seq, and returns the\n    position that x should go to such that the sequence remains sorted \"\"\"\n    for i in range(len(seq)):\n        if seq[i] >= x:\n            return i\n        else:\n            return len(seq)",
+      "def search(x, seq):\n    for i in range(len(seq)):\n        if seq[i] >= x:\n            return i\n            continue\n        return len(seq)\n    \"\"\" Takes in a value x and a sorted sequence seq, and returns the\n    position that x should go to such that the sequence remains sorted \"\"\"",
+      "def search(x, seq):\n    for i in range(len(seq)):\n        if seq[i] >= x:\n            return i\n            continue\n        else:\n            return len(seq)\n    \"\"\" Takes in a value x and a sorted sequence seq, and returns the\n    position that x should go to such that the sequence remains sorted \"\"\""
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that the loop would look at every item before giving an answer?",
+    "explanation": "A return ends the whole function at once. Here your code stopped after the first item and never looked at the second."
+  },
+  {
+    "pattern": "c7b1f4827a",
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "seen": 14,
+    "call": "search(1, (1,))",
+    "actual": "1",
+    "expected": "0",
+    "example_codes": [
+      "def search(x, seq):\n    t = 0\n    for i in seq:\n        if x >= i:\n            t+=1\n\n    return t",
+      "def search(x, seq):\n    for i,elem in enumerate(seq):\n        if x<elem:\n            return i\n    return len(seq)",
+      "def search(x, seq):\n    for i in range(len(seq)):\n        if x < seq[i]:\n            return i\n        else:\n            continue\n    return len(seq)",
+      "def search(x, seq):\n    \"\"\" Takes in a value x and a sorted sequence seq, and returns the\n    position that x should go to such that the sequence remains sorted \"\"\"\n    counter = 0\n    if len(seq) == 0:\n        return 0\n\n    for i in seq:\n        if x < i:\n            return counter\n        else:\n            counter += 1\n\n    return counter",
+      "def search(x, seq):\n    \"\"\" Takes in a value x and a sorted sequence seq, and returns the\n    position that x should go to such that the sequence remains sorted \"\"\"\n    position = 0\n    found = False\n    \n    while position < len(seq) and not found:\n        if x < seq[position]:\n            found = True\n        else:\n            position += 1\n    \n    return position"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that a number equal to an item should go after it?",
+    "explanation": "When x is equal to an item, your code moves past that item. So it returned the position after it."
+  },
+  {
+    "pattern": "055b4371fa",
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "seen": 9,
+    "call": "search(3, (1, 3))",
+    "actual": "2",
+    "expected": "1",
+    "example_codes": [
+      "def search(x, seq):\n    if x <= seq[0]:\n        return 0\n    elif x >= seq[-1]:\n        return len(seq)\n    else:\n        for i in range(0, len(seq)-1):\n            if seq[i] <= x <= seq[i+1]:\n                return i+1",
+      "def search(x, seq):\n    if x <= seq[0] or len(seq)==0:\n        return 0\n    elif x >= seq[-1]:\n        return len(seq)\n    else:\n        for i in range(0, len(seq)-1):\n            if seq[i] <= x <= seq[i+1]:\n                return i+1",
+      "def search(x, seq):\n    if x <= seq[0]:\n        return 0\n    elif x >= seq[-1]:\n        return len(seq)\n    elif seq == ():\n        return 0\n    else:\n        for i in range(0, len(seq)-1):\n            if seq[i] <= x <= seq[i+1]:\n                return i+1",
+      "def search(x, seq):\n    l=len(seq)\n    if x<=seq[0]:\n        return 0\n    elif x>=seq[l-1]:\n        return l\n    else:\n        for i in range (l):\n            if x>=seq[i] and x<=seq[i+1]:\n                return i+1\n            else:   \n                continue",
+      "def search(x, seq):\n    if x <= seq[0]:\n        return 0\n    elif x >= seq[len(seq)-1]:\n        return len(seq)\n    elif seq == [] or ():\n        return 0\n    else:\n        for i, elem in enumerate(seq):\n            if elem <= x <= seq[i+1]:\n                return i+1"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that a number equal to the last item should go after it?",
+    "explanation": "Here x is the same as the last item. Your check for going at the end also accepts an equal number, so your code returned the length."
+  },
+  {
+    "pattern": "2c9e8a4591",
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "seen": 8,
+    "call": "search(3, (1, 3))",
+    "actual": "2",
+    "expected": "1",
+    "example_codes": [
+      "def search(x, seq):\n    for i in range(len(seq)):\n        if x <= seq[i]:\n            return i\n        elif x >= max(seq):\n            return len(seq) \n        else:\n            continue",
+      "def search(x, seq):\n    \n    for i in range(len(seq)):\n        if x<=seq[i]:\n            return i\n        elif x>=seq[len(seq)-1]:\n            return len(seq)\n        else:\n            continue",
+      "def search(x, seq):\n    \n    for i in range(len(seq)):\n        if x<=seq[i]:\n            return i\n        elif x>=seq[len(seq)-1]:\n            return len(seq)\n        elif len(seq)==0:\n            return 0\n        else:\n            continue",
+      "def search(x, seq):\n    if seq == ():\n        return None\n    else:\n        for element in seq:\n            if x <= element:\n                return list(seq).index(element)\n            elif x >= max(seq):\n                return (list(seq).index(max(seq)))+1",
+      "def search(x, seq):\n    if list(seq) == ():\n        return 0\n    else:\n        for element in seq:\n            if x <= element:\n                return list(seq).index(element)\n            elif x >= max(seq):\n                return (list(seq).index(max(seq)))+1"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that a number equal to the last item should go after it?",
+    "explanation": "Here x is the same as the last item. Your check for going at the end also accepts an equal number, so your code returned the length."
+  },
+  {
+    "pattern": "97ae218c38",
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "seen": 96,
+    "call": "unique_day('2', (('May', '1'),))",
+    "actual": "True",
+    "expected": "False",
+    "example_codes": [
+      "def unique_day(day, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[1]==day:\n            counter+=1\n    return counter<=1\n    \ndef unique_month(month, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[0]==month:\n            counter+=1\n    return counter<=1\n    \ndef contains_unique_day(month, possible_birthdays):\n    temp=()\n    for i in possible_birthdays:\n        if i[0]==month:\n            temp+=(i,)\n    for i in temp:\n        if unique_day(i[1],possible_birthdays):\n            return True\n    return False",
+      "def unique_day(date, possible_birthdays):\n    count = 0\n    for birthday in possible_birthdays:\n        if date == birthday[1]:\n            count = count + 1\n    if count>1:\n        return False\n    else:\n        return True    \n\ndef unique_month(month, possible_birthdays):\n    count = 0\n    for birthday in possible_birthdays:\n        if month == birthday[0]:\n            count = count + 1\n    if count>1:\n        return False\n    else:\n        return True\n\ndef contains_unique_day(month, possible_birthdays):\n    for birthday in possible_birthdays:\n        if month == birthday[0]:\n            if unique_day(birthday[1], possible_birthdays) == True:\n               return True\n    return False",
+      "def unique_day(day, possible_birthdays):\n    \"\"\"Your solution here\"\"\"\n    count = 0\n    for element in possible_birthdays:\n        if day == element[1]:\n            count += 1\n    if count > 1:\n        return False\n    else:\n        return True\n\ndef unique_month(month, possible_birthdays):\n    \"\"\"Your solution here\"\"\"\n    count = 0\n    for element in possible_birthdays:\n        if month == element[0]:\n            count += 1\n    if count > 1:\n        return False\n    else:\n        return True\n\ndef contains_unique_day(month, possible_birthdays):\n    \"\"\"Your solution here\"\"\"\n    for date in possible_birthdays:\n        if unique_day(date[1], possible_birthdays) and date[0] == month:\n            return True\n    else:\n        return False",
+      "def unique_day(day, possible_birthdays):\n    count = 0\n    for i in range(len(possible_birthdays)):\n        check = possible_birthdays[i][1]\n        if check == day:\n            count = count+1\n    if count >1:\n        return False\n    return True\n\ndef unique_month(month, possible_birthdays):\n    count = 0\n    for i in range(len(possible_birthdays)):\n        check = possible_birthdays[i][0]\n        if check == month:\n            count = count+1\n    if count >1:\n        return False\n    return True\n\ndef contains_unique_day(month, possible_birthdays):\n    for i in range(len(possible_birthdays)):\n        if month == possible_birthdays[i][0]:    \n            day = possible_birthdays[i][1]\n            check = unique_day(day, possible_birthdays)\n            if check == True:\n                return True\n    return False",
+      "def unique_day(day, possible_birthdays):\n    def enumerate_tree(tree):\n        def is_leaf(tree):\n            return type(tree)!= tuple\n        if tree == ():\n            return ()\n        elif is_leaf(tree):\n            return (tree, )\n        else:\n            return enumerate_tree(tree[0]) + enumerate_tree(tree[1:])\n\n    flat_tree = enumerate_tree(possible_birthdays)\n    if flat_tree.count(day) > 1:\n        return False\n    \n    return True\n    \ndef unique_month(month, possible_birthdays):\n    def enumerate_tree(tree):\n        def is_leaf(tree):\n            return type(tree)!= tuple\n        if tree == ():\n            return ()\n        elif is_leaf(tree):\n            return (tree, )\n        else:\n            return enumerate_tree(tree[0]) + enumerate_tree(tree[1:])\n\n    flat_tree = enumerate_tree(possible_birthdays)\n\n    if flat_tree.count(month) >1:\n        return False\n    return True\n    \ndef contains_unique_day(month, possible_birthdays):\n    tuppy = ()\n    for x in possible_birthdays:\n        if unique_day(x[1], possible_birthdays):\n            tuppy += (x, )\n            \n    for y in tuppy:\n        if y[0] == month:\n            return True\n    return False"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that anything that does not appear more than once must be unique?",
+    "explanation": "Your code only rules out counts above 1. Here the day never appears, so the count is 0, and it still passed as unique."
+  },
+  {
+    "pattern": "8b7ab27659",
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "seen": 17,
+    "call": "contains_unique_day('May', (('May', '1'), ('May', '1'), ('May', '2')))",
+    "actual": "False",
+    "expected": "True",
+    "example_codes": [
+      "def unique_day(date, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if date == i[1]:\n            count += 1\n    return count == 1\ndef unique_month(month, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if month == i[0]:\n            count += 1\n    return count == 1\ndef contains_unique_day(month, possible_birthdays):\n    days = ()\n    for i in possible_birthdays:\n        if month == i[0]:\n            days += (i[1],)\n    for i in days:\n        if unique_day(i, possible_birthdays):\n            return True\n        else:\n            return False",
+      "def count_dates(date, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[1] == date:\n            count += 1\n    return count\n    \ndef unique_day(date, possible_birthdays):\n    if count_dates(date, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n    \ndef count_months(month, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[0] == month:\n            count += 1\n    return count\n    \ndef unique_month(month, possible_birthdays):\n    if count_months(month, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n\n\ndef contains_unique_day(month, possible_birthdays):\n    days_in_month = ()\n    for i in possible_birthdays:\n        if i[0] == month:\n            days_in_month += (i,)\n    for x in days_in_month:\n        if unique_day(x[1], possible_birthdays):\n            return True\n        else:\n            return False",
+      "def count_dates(date, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[1] == date:\n            count += 1\n    return count\n    \ndef unique_day(date, possible_birthdays):\n    if count_dates(date, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n    \ndef count_months(month, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[0] == month:\n            count += 1\n    return count\n    \ndef unique_month(month, possible_birthdays):\n    if count_months(month, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n\n\ndef contains_unique_day(month, possible_birthdays):\n    days_in_month = ()\n    for i in possible_birthdays:\n        if i[0] == month:\n            days_in_month += (i,)\n    for x in range(len(days_in_month)):\n        if unique_day(days_in_month[x][1], possible_birthdays):\n            return True\n        else:\n            return False",
+      "def count_dates(date, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[1] == date:\n            count += 1\n    return count\n    \ndef unique_day(date, possible_birthdays):\n    if count_dates(date, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n    \ndef count_months(month, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[0] == month:\n            count += 1\n    return count\n    \ndef unique_month(month, possible_birthdays):\n    if count_months(month, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n\ndef days_in_month(month, possible_birthdays):\n    product = ()\n    for i in possible_birthdays:\n        if i[0] == month:\n            product += (i[1], )\n    return product\n    \ndef contains_unique_day(month, possible_birthdays):\n    for x in days_in_month(month, possible_birthdays):\n        if unique_day(x, possible_birthdays):\n            return True\n        else:\n            return False",
+      "def count_dates(date, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[1] == date:\n            count += 1\n    return count\n    \ndef unique_day(date, possible_birthdays):\n    if count_dates(date, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n    \ndef count_months(month, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if i[0] == month:\n            count += 1\n    return count\n    \ndef unique_month(month, possible_birthdays):\n    if count_months(month, possible_birthdays) == 1:\n        return True\n    else:\n        return False\n\ndef days(month, possible_birthdays):\n    days_in_month = ()\n    for i in possible_birthdays:\n        if i[0] == month:\n            days_in_month += (i[1],)\n    return days_in_month\n\ndef contains_unique_day(month, possible_birthdays):\n    days_in_month = ()\n    for i in possible_birthdays:\n        if i[0] == month:\n            days_in_month += (i[1],)\n    for x in range(len(days(month, possible_birthdays))):\n        if unique_day(days(month, possible_birthdays)[x], possible_birthdays):\n            return True\n        else:\n            return False"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that the loop would check every day before returning False?",
+    "explanation": "A return ends the whole function at once. Here the first day was not unique, so the later days were never checked."
+  },
+  {
+    "pattern": "499bfa6902",
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "seen": 10,
+    "call": "contains_unique_day('May', (('May', '1'), ('May', '2')))",
+    "actual": "False",
+    "expected": "True",
+    "example_codes": [
+      "def unique_day(day, possible_birthdays):\n    num=0\n    for i in possible_birthdays:\n        if day==i[1]:\n            num+=1\n    return num==1\n\ndef unique_month(month, possible_birthdays):\n    num=0\n    for i in possible_birthdays:\n        if month==i[0]:\n            num+=1\n    return num==1\n\ndef contains_unique_day(month, possible_birthdays):\n    days=()\n    for i in possible_birthdays:\n        if month==i[0]:\n            if unique_day(i[1],possible_birthdays):\n                days = days + (i[1],)\n    return len(days)==1",
+      "def unique_day(day, possible_birthdays):\n\tnum=0\n\tfor i in possible_birthdays:\n\t\tif day==i[1]:\n\t\t\tnum=num+1\n\tif num==1:\n\t\treturn True\n\n\telse:\n\t\treturn False\n\t\t\ndef unique_month(month, possible_birthdays):\n\tnum=0\n\tfor i in possible_birthdays:\n\t\tif month==i[0]:\n\t\t\tnum=num+1\n\tif num==1:\n\t\treturn True\n\n\telse:\n\t\treturn False\n\ndef contains_unique_day(month, possible_birthdays):\n\tresult=()\n\tfor i in possible_birthdays:\n\t\tif unique_day(i[1],possible_birthdays)==True:\n\t\t\tresult=result+(i[0],)\n\tnum=0\n\tfor j in result:\n\t\tif month==j:\n\t\t\tnum=num+1\n\tif num==1:\n\t\treturn True\n\telse:\n\t\treturn False",
+      "def unique_day(date, possible_birthdays):\n\n    count =0\n\n    for i in possible_birthdays:\n\n        if date==i[1]:\n\n            count+=1\n\n    return count==1\n\ndef unique_month(month, possible_birthdays):\n\n    count =0\n\n    for i in possible_birthdays:\n\n        if month==i[0]:\n\n            count+=1\n\n    return count==1\n\ndef contains_unique_day(month, possible_birthdays):\n\n    daysinmonth=()\n\n    count=0\n\n    for i in possible_birthdays:\n\n        if month==i[0]:\n\n            daysinmonth+=(i[1],)\n\n    for i in daysinmonth:\n\n        if unique_day(i,possible_birthdays):\n            count+=1\n\n    return count==1",
+      "def unique_day(day, possible_birthdays):\n    a = 0\n    for item in possible_birthdays:\n        for i in item:\n            if i == day:\n                a += 1\n    if a == 1:\n        return True\n    else:\n        return False\n\ndef unique_month(month, possible_birthdays):\n    a = 0\n    for item in possible_birthdays:\n        for i in item:\n            if i == month:\n                a += 1\n    if a == 1:\n        return True\n    else:\n        return False\n\ndef contains_unique_day(month, possible_birthdays):\n    a = 0\n    b = 0\n    for item in possible_birthdays:\n        if month in item:\n            a = item\n            if unique_day(item[1],possible_birthdays) == True:\n                b += 1\n    if b == 1:\n        return True\n    else:\n        return False",
+      "def unique_day(date, possible_birthdays):\n    no_of_days = 0\n    for i in possible_birthdays:\n        if i[1] == date:\n            no_of_days += 1\n    if no_of_days != 1:\n        return False\n    return True\n    \ndef unique_month(month, possible_birthdays):\n    no_of_months = 0\n    for i in possible_birthdays:\n        if i[0] == month:\n            no_of_months += 1\n    if no_of_months != 1:\n        return False\n    return True\n\ndef contains_unique_day(month, possible_birthdays):\n    birthdays_with_month = ()\n    for i in possible_birthdays:\n        if i[0] == month:\n            birthdays_with_month += (i[1],)\n    counter = 0\n    for i in birthdays_with_month:\n        if unique_day(i, possible_birthdays) == True:\n            counter += 1\n    if counter == 1:\n        return True\n    else:\n        return False"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that the month must have exactly one unique day?",
+    "explanation": "Here May has two unique days, so your count was 2 and your code said False."
+  },
+  {
+    "pattern": "95fab726bd",
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "seen": 9,
+    "call": "unique_month('June', (('May', '1'),))",
+    "actual": "True",
+    "expected": "False",
+    "example_codes": [
+      "def unique_day(date, possible_birthdays):\n    count = 0\n    for birthday in possible_birthdays:\n        if day == birthday[1]:\n            count = count + 1\n    if count>1:\n        return False\n    else:\n        return True    \n\ndef unique_month(month, possible_birthdays):\n    count = 0\n    for birthday in possible_birthdays:\n        if month == birthday[0]:\n            count = count + 1\n    if count>1:\n        return False\n    else:\n        return True\n\ndef contains_unique_day(month, possible_birthdays):\n    for birthday in possible_birthdays:\n        if month == birthday[0]:\n            if unique_day(birthday[1], possible_birthdays) == True:\n               return True\n    return False",
+      "def unique_day(date, possible_birthdays):\n    counter = 0\n    for birthday in possible_birthdays:\n        if birthday[1]== day:\n            counter = counter + 1\n    if counter <= 1:\n        return True\n    else:\n        return False\n    \n\n\ndef unique_month(month, possible_birthdays):\n    counter = 0\n    for birthday in possible_birthdays:\n        if birthday[0]== month:\n            counter = counter + 1\n    if counter <= 1:\n        return True\n    else:\n        return False\n\ndef contains_unique_day(month, possible_birthdays):\n    a =()\n    for birthday in possible_birthdays:\n        if birthday[0] == month:\n            a = a + (birthday,)\n    for birthday in a:\n        if unique_day(birthday[1], possible_birthdays):\n            return True\n    return False",
+      "def unique_day(date, possible_birthdays):\n    counter = 0\n    for birthday in possible_birthdays:\n        if birthday[1]== day:\n            counter = counter + 1\n    if counter <= 1:\n        return True\n    else:\n        return False\n    return True\n\n\ndef unique_month(month, possible_birthdays):\n    counter = 0\n    for birthday in possible_birthdays:\n        if birthday[0]== month:\n            counter = counter + 1\n    if counter <= 1:\n        return True\n    else:\n        return False\n\ndef contains_unique_day(month, possible_birthdays):\n    a =()\n    for birthday in possible_birthdays:\n        if birthday[0] == month:\n            a = a + (birthday,)\n    for birthday in a:\n        if unique_day(birthday[1], possible_birthdays):\n            return True\n    return False",
+      "def unique_day(date, possible_birthdays):\n    bdaylist = possible_birthdays\n    count = 0\n    while len(bdaylist) > 0:\n        single = bdaylist[0]\n        if single[1] == day:\n            count = count + 1\n        if count == 2:\n            return False\n            break\n        bdaylist = bdaylist[1:]\n    return True\n\ndef unique_month(month, possible_birthdays):\n    bdaylist = possible_birthdays\n    count = 0\n    while len(bdaylist) > 0:\n        single = bdaylist[0]\n        if single[0] == month:\n            count = count + 1\n        if count == 2:\n            return False\n            break\n        bdaylist = bdaylist[1:]\n    return True\n\ndef contains_unique_day(month, possible_birthdays):\n    month_list = ()\n    bday_list = possible_birthdays\n    while len(bday_list)>0:\n        if bday_list[0][0]==month:\n            month_list = month_list + (bday_list[0],)\n        bday_list = bday_list[1:]\n    \n    while len(month_list)>0:\n        if unique_day(month_list[0][1],possible_birthdays):\n            return True\n        month_list = month_list[1:]\n    return False",
+      "def unique_day(date, possible_birthdays):\n    result=()\n    counter=0\n    for i in possible_birthdays:\n        if day==i[1]:\n            result=result+(possible_birthdays[:counter]+possible_birthdays[counter+1:])\n            break\n        else:\n            counter+=1\n            continue\n    for i in result:\n        if day==i[1]:\n            return False\n    return True\n\ndef unique_month(month, possible_birthdays):\n    result=()\n    counter=0\n    for i in possible_birthdays:\n        if month==i[0]:\n            result=result+(possible_birthdays[:counter]+possible_birthdays[counter+1:])\n            break\n        else:\n            counter+=1\n            continue\n    for i in result:\n        if month==i[0]:\n            return False\n    return True\n\ndef contains_unique_day(month, possible_birthdays):\n    result=()\n    for i in possible_birthdays:\n        if i[0]==month:\n            result+=(i,) #result should contain all the birthdays with the specified month.\n    for i in result:\n        if unique_day(i[1],possible_birthdays)==True:\n            return True\n    return False"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that anything that does not appear more than once must be unique?",
+    "explanation": "Your code only rules out counts above 1. Here the month never appears, so the count is 0, and it still passed as unique."
+  },
+  {
+    "pattern": "b5df4bb565",
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "seen": 7,
+    "call": "unique_month('June', (('May', '1'),))",
+    "actual": "True",
+    "expected": "False",
+    "example_codes": [
+      "def unique_day(day, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[1]==day:\n            counter=counter+1\n    if counter<=1:\n        return true\n    else:\n        return False\n\ndef unique_month(month, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[0]==month:\n            counter=counter+1\n    if counter<=1:\n        return True\n    else:\n        return False\n\ndef contains_unique_day(month, possible_birthdays):\n    temp=()\n    for i in possible_birthdays:\n        if i[0]==month:\n            temp=temp+(i,)\n    for i in temp:\n        if unique_day(i[1],possible_birthdays):\n            return True\n    return False",
+      "def unique_day(day, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[1]==day:\n            counter=counter+1\n    if counter<=1:\n        return true\n    else:\n        return False\n    return True\n\ndef unique_month(month, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[0]==month:\n            counter=counter+1\n    if counter<=1:\n        return True\n    else:\n        return False\n\ndef contains_unique_day(month, possible_birthdays):\n    temp=()\n    for i in possible_birthdays:\n        if i[0]==month:\n            temp=temp+(i,)\n    for i in temp:\n        if unique_day(i[1],possible_birthdays):\n            return True\n    return False"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that anything that does not appear more than once must be unique?",
+    "explanation": "Your code only rules out counts above 1. Here the month never appears, so the count is 0, and it still passed as unique."
+  },
+  {
+    "pattern": "b706847f4a",
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "seen": 27,
+    "call": "remove_extras([2, 1])",
+    "actual": "[1, 2]",
+    "expected": "[2, 1]",
+    "example_codes": [
+      "def remove_extras(lst):\n    return list(set(lst))",
+      "def remove_extras(lst):\n    return list(set(lst))\n    # your code here\n    pass",
+      "def remove_extras(lst):\n    lst.sort()\n    i = len(lst)-1\n    while i > 0:  \n        if lst[i]==lst[i - 1]:\n            lst.pop(i)\n        i-=1\n    return lst",
+      "def remove_extras(lst):\n    lst.sort()\n    i = 1\n    n = len(lst)\n    while i < n:\n        if lst[i]==lst[i-1]:\n            lst.pop(i)\n        else:\n            i += 1\n        n = len(lst)\n    return lst\n    pass",
+      "def remove_extras(lst):\n    lst.sort()\n    i=0 \n    while i<len(lst):\n        if i==len(lst)-1:\n            break\n        elif lst[i]==lst[i+1]:\n            lst.remove(lst[i])\n        else:\n            i+=1\n    return lst"
+    ],
+    "code_must_contain": "set(",
+    "belief": "Were you thinking that set() keeps the items in the order they first appeared?",
+    "explanation": "A set removes duplicates but does not remember order, so the items can come back in a different order."
+  },
+  {
+    "pattern": "738087da97",
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "seen": 12,
+    "call": "remove_extras([1])",
+    "actual": "[]",
+    "expected": "[1]",
+    "example_codes": [
+      "def remove_extras(lst):\n    lst2 = []\n    for x in lst:\n        if lst.count(x) < 1:\n            lst2.append(x)\n    return lst2",
+      "def remove_extras(lst):\n    removed = []\n    for e in lst:\n       if e not in lst:\n          removed.append(e)\n    return removed",
+      "def remove_extras(lst):\n    removed = []\n    for e in lst:\n       if e not in lst:\n          removed = removed.append(e)\n    return removed",
+      "def remove_extras(lst):\n    remove_lst = []\n    for i in lst:\n        if i not in lst:\n            remove_lst.append(i)\n    return remove_lst",
+      "def remove_extras(lst):\n    # your code here\n    new_lst = []\n    for i in lst:\n        if i not in lst:\n            new_lst += [i,]\n    return new_lst"
+    ],
+    "code_must_contain": "not in lst:",
+    "belief": "Were you thinking that this check looks only at the items you have already kept?",
+    "explanation": "lst is the original list, so every item you loop over is already in it. The check was never true, so nothing was added."
+  },
+  {
+    "pattern": "de83030dd8",
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "seen": 9,
+    "call": "remove_extras([1, 2, 1])",
+    "actual": "[2, 1]",
+    "expected": "[1, 2]",
+    "example_codes": [
+      "def remove_extras(lst):\n    for num in lst:\n        while lst.count(num)>1:\n            lst.remove(num)\n    return lst",
+      "def remove_extras(lst):\n    for i in lst:\n        result=lst.count(i)\n        while result>1:\n            lst.remove(i)\n            result=result-1\n    return lst",
+      "def remove_extras(lst):\n    keep = []\n    destroy = []\n    for i in lst :\n        if i not in keep :\n            keep.append(i)\n        elif i in keep :\n            destroy.append(i)\n    for i in destroy :\n        lst.remove(i)\n    return lst",
+      "def remove_extras(lst):\n    new_lst = lst\n    for i in lst:\n        n = new_lst.count(i)\n        while True:\n            if n <= 1:\n                break\n            else:\n                new_lst.remove(i)\n                n -= 1\n    return new_lst",
+      "def remove_extras(lst):\n    \n    def position(i):\n        n = len(lst)\n        for j in range(n):\n            if lst[j] == i:\n                return j\n    def helper(start,i):\n        for k in lst[start:]:\n            if k == i:\n                lst.remove(k)\n        else:\n            pass\n        \n    for i in lst:\n        index = position(i)\n        helper(index+1,i)\n    return lst"
+    ],
+    "code_must_contain": ".remove(",
+    "belief": "Were you thinking that remove() takes out the later copy of an item?",
+    "explanation": "remove() takes out the first match it finds. So the first 1 was removed and the later 1 stayed."
+  },
+  {
+    "pattern": "b66e26c60d",
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "seen": 8,
+    "call": "remove_extras([1, 1])",
+    "actual": "[1, 1]",
+    "expected": "[1]",
+    "example_codes": [
+      "def remove_extras(lst):\n    keep = []\n    for i in lst :\n        if i not in keep :\n            keep.append(i)\n    return lst",
+      "def remove_extras(lst):\n    final=[]\n    for x in lst:\n        if x !=final:\n            final.append(x)\n    return final\n    pass",
+      "def remove_extras(lst):\n    new_lst = []\n    for i in lst:\n        if lst not in new_lst:\n            new_lst += [i,]\n    return new_lst    \n    pass",
+      "def remove_extras(lst):\n    new_lst = []\n    for i in lst:\n        new_lst.append(i)\n        if new_lst.count(i) > 1:\n            new_lst.pop\n    return new_lst",
+      "def remove_extras(lst):\n    new_lst = []\n    if lst == []:\n        return new_lst\n    elif lst[0] in new_lst:\n        return new_lst + remove_extras(lst[1:])\n    else:\n        new_lst += [lst[0]]\n        return new_lst + remove_extras(lst[1:])"
+    ],
+    "code_must_contain": "",
+    "belief": "",
+    "explanation": ""
+  },
+  {
+    "pattern": "ec6071183c",
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "seen": 7,
+    "call": "remove_extras([1])",
+    "actual": "(1,)",
+    "expected": "[1]",
+    "example_codes": [
+      "def remove_extras(lst):\n\tseq = (lst[0],)\n\tfor i in lst:\n\t\tif i not in seq:\n\t\t\tseq = seq + (i,)\n\treturn seq",
+      "def remove_extras(lst):\n    # your code here\n    result = (lst[0],)\n    for item in lst[1:]:\n        if item in result:\n            continue\n        else:\n            result +=(item,)\n    return result"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that a tuple counts as a list?",
+    "explanation": "(1,) with round brackets is a tuple, but the task asks for a list. They hold the same items, but Python treats them as different types."
+  },
+  {
+    "pattern": "96ee1d3758",
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "seen": 20,
+    "call": "sort_age([('M', 19), ('F', 23)])",
+    "actual": "[('M', 19), ('F', 23)]",
+    "expected": "[('F', 23), ('M', 19)]",
+    "example_codes": [
+      "def sort_age(lst):\n    lst.sort(key=lambda x: x[1])\n    return lst",
+      "def sort_age(lst):\n    output = []\n    while lst:\n        smallest = lst[0]\n        for i in lst:\n            if i[1] < smallest[1]:\n                smallest = i\n        lst.remove(smallest)\n        output.append(smallest)\n    return output",
+      "def sort_age(lst):\n    l = len(lst)\n    for i in range(0, l):\n        for j in range(0, l-i-1):\n            if (lst[j][1] > lst[j + 1][1]):\n                temp = lst[j]\n                lst[j]= lst[j + 1]\n                lst[j + 1]= temp\n    return lst",
+      "def sort_age(lst):\n    sort_list = []\n    while lst: # a is not []\n        smallest = lst[0]\n        for element in lst:\n            if element[1] < smallest[1]:\n                smallest = element\n        lst.remove(smallest)\n        sort_list.append(smallest)\n    return sort_list",
+      "def sort_age(lst):\n    a = []\n    for i in lst:\n        a.append(i[1])\n    print(a)\n    sort = []\n    while a:\n        smallest = a[0]\n        for element in a:\n            if element < smallest:\n                smallest = element\n        a.remove(smallest)\n        sort.append(smallest)\n    print(sort)\n    lst2 = []\n    counter = 0\n    for i in sort:\n        for j in lst:\n            if j[1] == i:\n                lst2.append(j)\n                counter += 1\n    return lst2"
+    ],
+    "code_must_contain": "key=",
+    "belief": "Were you thinking that this sort puts the biggest age first?",
+    "explanation": "Your sort goes from smallest to largest, so the youngest person ends up at the front."
+  },
+  {
+    "pattern": "7e26b59f5f",
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "seen": 14,
+    "call": "sort_age([('M', 19), ('F', 23)])",
+    "actual": "[('M', 19), ('F', 23)]",
+    "expected": "[('F', 23), ('M', 19)]",
+    "example_codes": [
+      "def sort_age(lst):\n    lst.sort()\n    lst.reverse()\n    return lst\n    pass",
+      "def sort_age(lst):\n    a=[]\n    while lst:\n        biggest=lst[0]\n        for i in lst:\n            if i > biggest:\n                biggest=i\n        lst.remove(biggest)\n        a.append(biggest)\n    return a",
+      "def sort_age(lst):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        sort.append(biggest)\n    return sort",
+      "def sort_age(lst):\n    arranged = []\n    while lst:\n        oldest = lst[0]\n        for person in lst:\n            if person > oldest:\n                oldest = person\n        lst.remove(oldest)\n        arranged.append(oldest)\n    return arranged\n    pass",
+      "def sort_age(lst):\n    males, females = [], []\n    for i in lst:\n        if i[0] == \"M\":\n            males = males + [lst[0],]\n        elif i[0] == \"F\":\n            females = females + [lst[0],]\n        lst = lst[1:]\n    return merge(merge_sort(males), merge_sort(females))\n    \ndef merge(left, right):\n    results = []\n    while left and right:\n        if left[0] > right[0]:\n            results.append(left.pop(0))\n        else:\n            results.append(right.pop(0))\n    results.extend(left)\n    results.extend(right)\n    return results\n\ndef merge_sort(lst):\n    if len(lst) < 2:\n        return lst\n    mid = len(lst) // 2\n    left = merge_sort(lst[:mid])\n    right = merge_sort(lst[mid:])\n    return merge(left, right)"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that comparing two of these pairs compares their ages?",
+    "explanation": "Python compares pairs by their first item first, which here is the gender. 'M' counts as bigger than 'F', so the 19-year-old went to the front."
+  },
+  {
+    "pattern": "dcf6e3ccf4",
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "seen": 12,
+    "call": "sort_age([('M', 23), ('F', 19)])",
+    "actual": "[('F', 19), ('M', 23)]",
+    "expected": "[('M', 23), ('F', 19)]",
+    "example_codes": [
+      "def sort_age(lst):\n    new = []\n    while lst:\n        curr = lst[0]\n        for i in lst:\n            if i[1]<curr[1]:\n                curr = i\n        lst.remove(i)\n        new.append(i)\n        \n    return new",
+      "def sort_age(lst):\n    new = []\n    while lst:\n        largest = lst[0][1]\n        for i in lst:\n            if i[1] > largest:\n                largest = i[1]\n        lst.remove(i)\n        new.append(i)\n    return new",
+      "def sort_age(lst):\n    output = []\n    while lst:\n        smallest = lst[0]\n        for i in lst:\n            if i[1] < smallest[1]:\n                smallest = i\n        lst.remove(i)\n        output.append(i)\n    return output",
+      "def sort_age(lst):\n    sort=[]\n    while lst:\n        biggest=lst[0][1]\n        for i in lst:\n            if i[1]>=biggest:\n                biggest=i[1]\n        lst.remove(i)\n        sort.append(i)\n    return sort# Fill in your code here",
+      "def sort_age(lst):\n    # Fill in your code here\n    sorted = []\n    while lst:\n        oldest = lst[0]\n        for i in range(len(lst)):\n            if lst[i][1] > oldest[1]:\n                oldest = lst[i]\n        sorted.append(lst.pop(i))\n    return sorted"
+    ],
+    "code_must_contain": ".remove(i)",
+    "belief": "Were you thinking that after the loop ends, i still points to the person you were searching for?",
+    "explanation": "After a for loop, i stays at the last position it reached. So your code took the last person in the list each time."
+  },
+  {
+    "pattern": "16c481236d",
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "seen": 3,
+    "call": "sort_age([('M', 19), ('F', 23), ('M', 30)])",
+    "actual": "[('M', 30), ('M', 19), ('F', 23)]",
+    "expected": "[('M', 30), ('F', 23), ('M', 19)]",
+    "example_codes": [
+      "def sort_age(lst):\n    if len(lst) < 2:\n        return lst\n    midpoint = len(lst) // 2\n    left = sort_age(lst[:midpoint])\n    right = sort_age(lst[midpoint:])\n    new_list = []\n    while left and right:\n        if left[0][1] < right[0][1]:\n            new_list.append(right.pop(0))\n        else:\n            new_list.append(left.pop(0))\n        new_list.extend(left)\n        new_list.extend(right)\n        return new_list",
+      "def sort_age(lst):\n    if len(lst) < 2:\n        return lst\n    midpoint = len(lst) // 2\n    left = sort_age(lst[:midpoint])\n    right = sort_age(lst[midpoint:])\n    new_list = []\n    while left and right:\n        if left[0][1] > right[0][1]:\n            new_list.append(left.pop(0))\n        else:\n            new_list.append(right.pop(0))\n        new_list.extend(left)\n        new_list.extend(right)\n        new_list.reverse\n        return new_list"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that the loop would keep comparing until one side was empty?",
+    "explanation": "A return ends the whole function at once, so your loop compared only one pair each time. The other items were added without being compared."
+  },
+  {
+    "pattern": "273ca9f230",
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "seen": 3,
+    "call": "sort_age([('M', 19), ('F', 23)])",
+    "actual": "[('M', 19), ('F', 23)]",
+    "expected": "[('F', 23), ('M', 19)]",
+    "example_codes": [
+      "def sort_age(lst):\n    sort = []\n    while len(lst) > 0:\n        smallest = lst[0]\n        for i in lst:\n            if i[1] < smallest[1]:\n                smallest[1] = i[1]\n        \n        lst.remove(smallest)\n        sort.append(smallest)\n    return sort",
+      "def sort_age(lst):\n    for i in range(len(lst)-1):\n        for j in range(len(lst)-1-i):\n            if lst[j][1] > lst[j+1][1]:\n                lst[j+1][1], lst[j][1] = lst[j][1], lst[j+1][1]\n            else:\n                continue\n    return lst        \n    pass",
+      "def sort_age(lst):\n    for i in range(len(lst)-1):\n        for j in range(len(lst)-1-i):\n            if lst[j][1] > lst[j+1][1]:\n                lst[j][1], lst[j+1][1] = lst[j+1][1], lst[j][1]\n            else:\n                continue\n    return lst        \n    pass"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that the youngest person should come first?",
+    "explanation": "Your code puts smaller ages before bigger ones, so the 19-year-old stayed at the front."
+  },
+  {
+    "pattern": "8ff1fd7f44",
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "seen": 4,
+    "call": "top_k([1], 0)",
+    "actual": "[1]",
+    "expected": "[]",
+    "example_codes": [
+      "def top_k(lst, k):\n    final = []\n    while lst:\n        element = max(lst)\n        final += [element,]\n        lst.remove(element)\n        if len(final) == k:\n            break\n    return final",
+      "def top_k(lst, k):\n    if lst == []:\n        return []\n    else:\n        final = []\n        while lst:\n            element = max(lst)\n            final += [element,]\n            lst.remove(element)\n            if len(final) == k:\n                break\n        return final",
+      "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n                \n        lst.remove(biggest)\n        sort.append(biggest)\n        if len(sort)==k:\n            break\n    return sort",
+      "def top_k(lst, k):\n    sort, output = [], []\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n        lst.remove(largest)\n        sort.append(largest)\n    for j in sort:\n        output.append(j)\n        if len(output) == k:\n            break\n    return output"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that the loop would stop before adding anything when k is 0?",
+    "explanation": "Your code adds an item first and checks the length after. With k = 0 the length was already 1 at the first check, so it never matched."
+  },
+  {
+    "pattern": "9a5394e16a",
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "seen": 4,
+    "call": "top_k([1], 1)",
+    "actual": "[]",
+    "expected": "[1]",
+    "example_codes": [
+      "def top_k(lst, k):\n    list = []\n    while len(lst) < k:\n        a = max(lst)\n        lst.remove(a)\n        new.append(a)\n    return list",
+      "def top_k(lst, k):\n    sort = []\n    while lst:\n        big = max(lst)\n        sort.append(big)\n        lst.remove(big)\n    \n    output = [n for n in lst if lst.index(n) < k]\n    return output",
+      "def top_k(lst, k):\n    result = []\n    for i in range(len(lst)):\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        result.append(largest)\n    return lst[:k]",
+      "def top_k(lst, k):\n    # Fill in your code here\n \n    result = []\n    while lst:\n        minimum = lst[0]  # arbitrary number in list \n        for x in lst: \n            if x > minimum:\n                minimum = x\n        result.append(minimum)\n        lst.remove(minimum) \n    return lst[:k]"
+    ],
+    "code_must_contain": "return lst[:k]",
+    "belief": "Were you thinking that lst still has its items after the loop?",
+    "explanation": "Your loop removes every item from lst while it works. By the time you return, lst is empty."
+  },
+  {
+    "pattern": "9ad3ef211d",
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "seen": 3,
+    "call": "top_k([1], 0)",
+    "actual": "[1]",
+    "expected": "[]",
+    "example_codes": [
+      "def top_k(lst, k):\n\n    newlst = []\n    for i in range(k+1):\n        newlst.append(max(lst))\n        lst.remove(max(lst))\n    return newlst",
+      "def top_k(lst, k):\n    result = []\n    while k >= 0:\n        big = max(lst)\n        result.append(big)\n        lst.remove(big)\n        k -= 1\n    return result",
+      "def top_k(lst, k):\n    sotsot = []\n    while len(sotsot) <=k:\n        sotsot.append(max(lst))\n        lst.remove(max(lst)) #wont return u any value just modified the list only.\n    return sotsot"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that this loop runs exactly k times?",
+    "explanation": "With k = 0 your loop still ran once, so one item was added."
+  },
+  {
+    "pattern": "ab64987969",
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "seen": 3,
+    "call": "top_k([1], 0)",
+    "actual": "[1]",
+    "expected": "[]",
+    "example_codes": [
+      "def top_k(lst,k):\n    a = []\n    while lst:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        a.append(biggest)\n    return a[:3]",
+      "def top_k(lst, k):\n    sort = []\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[0:3]",
+      "def top_k(lst, k):\n    result = []\n    while lst:\n        biggest = lst[0]\n        for elem in lst:\n            if elem > biggest:\n                biggest = elem\n        lst.remove(biggest)\n        result.append(biggest)\n    \n    return result[:3]\n\n    # Fill in your code here\n    pass"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that k is always 3?",
+    "explanation": "Your code returns up to 3 items, whatever k is. Here k was 0, but you still got an item back."
+  },
+  {
+    "pattern": "c209bc25bf",
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "seen": 3,
+    "call": "top_k([1], 0)",
+    "actual": "[1]",
+    "expected": "[]",
+    "example_codes": [
+      "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        sort.append(biggest)\n    return sort[:k+1]",
+      "def top_k(lst, k):\n    # Fill in your code here\n    sort = []\n    while lst:\n        largest = lst[0]\n        for i in range(len(lst)):\n            if lst[i] > largest:\n                largest = lst[i]\n        sort.append(largest)\n        lst.remove(largest)\n    return sort[:k + 1]",
+      "def top_k(lst, k):\n    # Fill in your code here\n    sort = []\n    while lst: # a is not []\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[:k+1]"
+    ],
+    "code_must_contain": "",
+    "belief": "Were you thinking that a slice has to end at k+1 to give you k items?",
+    "explanation": "A slice stops just before its end number. With k = 0 your slice still took one item."
+  }
+]

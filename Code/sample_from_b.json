@@ -1,0 +1,102 @@
+[
+  {
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "code": "def search(x, seq):\n    if seq == () or seq == []:\n        return 0\n    else:\n        for i, elem in enumerate(seq):\n            if x <= elem:\n                return i\n            elif x >= seq[len(seq)-1]:\n                return len(seq)",
+    "pattern": "5f04689990",
+    "call": "search(3, (1, 3))",
+    "actual": "2",
+    "expected": "1",
+    "trace": "line 2: if seq == () or seq == []:\nline 5: for i, elem in enumerate(seq):   -> i = 0, elem = 1\nline 6: if x <= elem:\nline 8: elif x >= seq[len(seq)-1]:\nline 9: return len(seq)\nsearch returned 2"
+  },
+  {
+    "problem_id": "question_1",
+    "task": "search(x, seq): seq is a sorted sequence of numbers. Return the position at which x should be placed so seq stays sorted (the index of the first element >= x, or len(seq)).",
+    "code": "def search(x, seq):\n    for i in range(len(seq)):\n        if x<= seq[i]:\n            return i\n        return len(seq)",
+    "pattern": "092bd804b7",
+    "call": "search(2, (1, 3))",
+    "actual": "2",
+    "expected": "1",
+    "trace": "line 2: for i in range(len(seq)):   -> i = 0\nline 3: if x<= seq[i]:\nline 5: return len(seq)\nsearch returned 2"
+  },
+  {
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "code": "def unique_day(day, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[1]==day:\n            counter+=1\n    return counter<=1\n    \ndef unique_month(month, possible_birthdays):\n    counter=0\n    for i in possible_birthdays:\n        if i[0]==month:\n            counter+=1\n    return counter<=1\n    \ndef contains_unique_day(month, possible_birthdays):\n    temp=()\n    for i in possible_birthdays:\n        if i[0]==month:\n            temp+=(i,)\n    for i in temp:\n        if unique_day(i[1],possible_birthdays):\n            return True\n    return False",
+    "pattern": "97ae218c38",
+    "call": "unique_day('2', (('May', '1'),))",
+    "actual": "True",
+    "expected": "False",
+    "trace": "line 2: counter=0   -> counter = 0\nline 3: for i in possible_birthdays:   -> i = ('May', '1')\nline 4: if i[1]==day:\nline 3: for i in possible_birthdays:\nline 6: return counter<=1\nunique_day returned True"
+  },
+  {
+    "problem_id": "question_2",
+    "task": "possible_birthdays is a tuple of (month, day) string pairs. unique_day(day, possible_birthdays) returns True if exactly one birthday has that day. unique_month(month, possible_birthdays) returns True if exactly one birthday has that month. contains_unique_day(month, possible_birthdays) returns True if the month has at least one birthday whose day is unique.",
+    "code": "def unique_day(date, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if date == i[1]:\n            count += 1\n    return count == 1\ndef unique_month(month, possible_birthdays):\n    count = 0\n    for i in possible_birthdays:\n        if month == i[0]:\n            count += 1\n    return count == 1\ndef contains_unique_day(month, possible_birthdays):\n    days = ()\n    for i in possible_birthdays:\n        if month == i[0]:\n            days += (i[1],)\n    for i in days:\n        if unique_day(i, possible_birthdays):\n            return True\n        else:\n            return False",
+    "pattern": "8b7ab27659",
+    "call": "contains_unique_day('May', (('May', '1'), ('May', '1'), ('May', '2')))",
+    "actual": "False",
+    "expected": "True",
+    "trace": "line 14: days = ()   -> days = ()\nline 15: for i in possible_birthdays:   -> i = ('May', '1')\nline 16: if month == i[0]:\nline 17: days += (i[1],)   -> days = ('1',)\nline 15: for i in possible_birthdays:\nline 16: if month == i[0]:\nline 17: days += (i[1],)   -> days = ('1', '1')\nline 15: for i in possible_birthdays:   -> i = ('May', '2')\nline 16: if month == i[0]:\nline 17: days += (i[1],)   -> days = ('1', '1', '2')\nline 15: for i in possible_birthdays:\nline 18: for i in days:   -> i = '1'\nline 2: count = 0   -> count = 0\nline 3: for i in possible_birthdays:   -> i = ('May', '1')\nline 4: if date == i[1]:\nline 5: count += 1   -> count = 1\nline 3: for i in possible_birthdays:\nline 4: if date == i[1]:\nline 5: count += 1   -> count = 2\nline 3: for i in possible_birthdays:   -> i = ('May', '2')\nline 4: if date == i[1]:\nline 3: for i in possible_birthdays:\nline 6: return count == 1\nunique_day returned False\nline 19: if unique_day(i, possible_birthdays):\n..."
+  },
+  {
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "code": "def remove_extras(lst):\n    return list(set(lst))",
+    "pattern": "b706847f4a",
+    "call": "remove_extras([2, 1])",
+    "actual": "[1, 2]",
+    "expected": "[2, 1]",
+    "trace": "line 2: return list(set(lst))\nremove_extras returned [1, 2]"
+  },
+  {
+    "problem_id": "question_3",
+    "task": "remove_extras(lst): return a new list with all repeated occurrences of any element removed, keeping first occurrences in order.",
+    "code": "def remove_extras(lst):\n    lst2 = []\n    for x in lst:\n        if lst.count(x) < 1:\n            lst2.append(x)\n    return lst2",
+    "pattern": "738087da97",
+    "call": "remove_extras([1])",
+    "actual": "[]",
+    "expected": "[1]",
+    "trace": "line 2: lst2 = []   -> lst2 = []\nline 3: for x in lst:   -> x = 1\nline 4: if lst.count(x) < 1:\nline 3: for x in lst:\nline 6: return lst2\nremove_extras returned []"
+  },
+  {
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "code": "def sort_age(lst):\n    lst.sort(key=lambda x: x[1])\n    return lst",
+    "pattern": "96ee1d3758",
+    "call": "sort_age([('M', 19), ('F', 23)])",
+    "actual": "[('M', 19), ('F', 23)]",
+    "expected": "[('F', 23), ('M', 19)]",
+    "trace": "line 2: lst.sort(key=lambda x: x[1])\nline 3: return lst\nsort_age returned [('M', 19), ('F', 23)]"
+  },
+  {
+    "problem_id": "question_4",
+    "task": "sort_age(lst): lst is a list of (gender, age) tuples. Return the list sorted so older people come first. Ages are distinct.",
+    "code": "def sort_age(lst):\n    lst.sort()\n    lst.reverse()\n    return lst\n    pass",
+    "pattern": "7e26b59f5f",
+    "call": "sort_age([('M', 19), ('F', 23)])",
+    "actual": "[('M', 19), ('F', 23)]",
+    "expected": "[('F', 23), ('M', 19)]",
+    "trace": "line 2: lst.sort()   -> lst = [('F', 23), ('M', 19)]\nline 3: lst.reverse()   -> lst = [('M', 19), ('F', 23)]\nline 4: return lst\nsort_age returned [('M', 19), ('F', 23)]"
+  },
+  {
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "code": "def top_k(lst, k):\n    final = []\n    while lst:\n        element = max(lst)\n        final += [element,]\n        lst.remove(element)\n        if len(final) == k:\n            break\n    return final",
+    "pattern": "8ff1fd7f44",
+    "call": "top_k([1], 0)",
+    "actual": "[1]",
+    "expected": "[]",
+    "trace": "line 2: final = []   -> final = []\nline 3: while lst:\nline 4: element = max(lst)   -> element = 1\nline 5: final += [element,]   -> final = [1]\nline 6: lst.remove(element)   -> lst = []\nline 7: if len(final) == k:\nline 3: while lst:\nline 9: return final\ntop_k returned [1]"
+  },
+  {
+    "problem_id": "question_5",
+    "task": "top_k(lst, k): return the k greatest values as a list in descending order, without using sort or sorted.",
+    "code": "def top_k(lst, k):\n    list = []\n    while len(lst) < k:\n        a = max(lst)\n        lst.remove(a)\n        new.append(a)\n    return list",
+    "pattern": "9a5394e16a",
+    "call": "top_k([1], 1)",
+    "actual": "[]",
+    "expected": "[1]",
+    "trace": "line 2: list = []   -> list = []\nline 3: while len(lst) < k:\nline 7: return list\ntop_k returned []"
+  }
+]

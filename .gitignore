@@ -1,0 +1,26 @@
+# Personal files, not for the team repo
+/Code/README.md
+/BugQuest/
+/*.docx
+~$*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+
+# Editors and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
