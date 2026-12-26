@@ -141,6 +141,10 @@ def is_q(f, number, *checks):
     return f.problem == f"question_{number}" and isinstance(f.data, (list, tuple)) and all(checks)
 
 
+def keeps_repeats(f):
+    return is_q(f, 3) and f.got != f.want and f.got == list(f.data)
+
+
 def by_age(f, reverse):
     try:
         return sorted(f.data, key=lambda p: p[1], reverse=reverse)
@@ -276,6 +280,18 @@ RULES = [
      "remove() takes out the later copy of an item?", "remove() takes out the first match it finds, so the first copy was removed and the later one stayed."),
     ("keeps-last", lambda f: is_q(f, 3) and f.got != f.want and f.got == keep_last(f.data) and not f.has("reverse|set\\("),
      "it does not matter which copy of an item is kept?", "Your code dropped the earlier copy and kept the later one, so the order changed."),
+
+    ("returns-original", lambda f: keeps_repeats(f) and f.has(r"^    return lst$") and not f.has(r"\blst\.(remove|pop)\(|\bdel lst|^\s*lst\b.* = ")
+     and f.has(r"\b(?!lst\b)(?P<name>\w+)(\.append\(| \+= \[)"),
+     "building {name} also changes lst?", "They are two separate lists. Your code gave back lst, which still has every repeated item."),
+    ("item-vs-whole-list", lambda f: keeps_repeats(f) and f.has(r"if (\w+) != (?P<name>\w+):\n\s*(?P=name)(\.append\(\1\)| \+= \[\1\])"),
+     "!= compares an item with everything inside {name}?", "It compares the item with the whole list {name}. A single item is never equal to that list here, so every item was added."),
+    ("whole-list-in-list", lambda f: keeps_repeats(f) and f.has(r"if lst not in (?P<name>\w+):"),
+     "this check looks at one item at a time?", "It asks if the whole list lst is inside {name}. It never is here, so every item was added."),
+    ("fresh-list-each-call", lambda f: keeps_repeats(f) and f.has(r"\bremove_extras\(lst\[1:\]\)") and f.has(r"^    (?P<name>\w+) = (\[\]|list\(\))$"),
+     "{name} remembers its items from one call to the next?", "Each time the function calls itself, {name} starts again as an empty list, so it never knows what came before."),
+    ("repeats-kept", lambda f: keeps_repeats(f),
+     "your code would leave out an item it had already seen?", "This input has a repeated item, and your code gave back every copy of it."),
 
     # ---- question 4: sort_age ----
     ("compares-pairs", lambda f: is_q(f, 4) and f.got != f.want and isinstance(f.got, list) and f.got == sorted(f.data, reverse=True) and not f.has(r"\[1\]|\[0\]|key="),

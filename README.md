@@ -47,7 +47,7 @@ Steps 1 and 2 use no AI. If Ollama is off, step 3 is skipped and the app still w
 | File | Purpose |
 |---|---|
 | `Code/diagnose.py` | `diagnose()` and `judge_prediction()` |
-| `Code/rules.py` | 64 rules for recognising mistakes |
+| `Code/rules.py` | 69 rules for recognising mistakes |
 | `Code/patterns_to_label.json` | 25 common patterns, 24 with labels |
 | `Code/api.py` | The API the frontend calls |
 | `Code/sample_from_b.json` | 10 real buggy submissions for testing |
@@ -126,11 +126,12 @@ All fields are required except `trace`. If there is no pattern ID, send `""` and
 ## 6. What was done
 
 1. **Ran the starting version.** It worked on all 10 samples, but only 2 of 25 patterns had labels. By our reading, 4 of the model's 8 guesses were wrong.
-2. **Wrote labels for 22 more patterns** after reading their example codes. One pattern, `b66e26c60d`, has no label because its 5 examples have 5 different mistakes.
+2. **Wrote labels for 22 more patterns** after reading their example codes. One pattern, `b66e26c60d`, has no label because its 5 examples have 5 different mistakes. Rules explain those instead (see step 7).
 3. **Built the API** and tested it with Ollama on and unreachable.
 4. **Tested the labels on the full Refactory dataset.** They fit well but reached only 18% of wrong submissions, because they covered wrong values and not crashes or `None`.
 5. **Wrote 64 rules** to cover those cases, using one half of the data and keeping the other half hidden for testing.
 6. **Reviewed the matches** on the hidden half and tightened the rules behind the poor ones.
+7. **Added 5 rules** for `b66e26c60d`: 4 for specific mistakes and 1 general fallback. The results in section 8 were measured before this.
 
 ## 7. Model and dataset
 
