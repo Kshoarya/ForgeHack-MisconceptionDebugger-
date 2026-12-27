@@ -36,7 +36,9 @@ async def diagnose_code(request: DiagnoseRequest):
     except httpx.RequestError:
         raise HTTPException(status_code=503, detail="Person A's diagnosis service is unavailable.")
     except httpx.HTTPStatusError as e:
-        raise HTTPException(status_code=502, detail=f"Diagnosis service returned an error: {e.response.text}")
+        raise HTTPException(
+            status_code=502, detail=f"Diagnosis service returned an error: {e.response.text}"
+        )
 
     belief = str(raw.get("belief") or "").strip()
     source = str(raw.get("source") or "unknown")
@@ -61,7 +63,9 @@ def execute_code(request: RunRequest) -> RunResponse:
 @app.post("/verify")
 async def verify_prediction(request: VerifyRequest):
     try:
-        case = request.model_dump(exclude={"prediction"})
+        case = request.model_dump(exclude={"prediction", "actual_output"})
+        if not case.get("actual") and request.actual_output:
+            case["actual"] = request.actual_output
         async with httpx.AsyncClient(timeout=130.0) as client:
             response = await client.post(
                 f"{ROLE_A_URL}/judge",
@@ -72,7 +76,9 @@ async def verify_prediction(request: VerifyRequest):
     except httpx.RequestError:
         raise HTTPException(status_code=503, detail="Person A's judging service is unavailable.")
     except httpx.HTTPStatusError as e:
-        raise HTTPException(status_code=502, detail=f"Judging service returned an error: {e.response.text}")
+        raise HTTPException(
+            status_code=502, detail=f"Judging service returned an error: {e.response.text}"
+        )
 
     verdict = str(raw.get("result") or "other_belief")
     matched = verdict == "saw_it_coming"

@@ -19,10 +19,11 @@ def _looks_like_python_call(call: str) -> bool:
         return False
 
 
-def run_code(code: str, call: str = "", timeout_s: float = 3.0) -> dict[str, Any]:
+def run_code(code: str, call: str = "", timeout_s: float = 5.0) -> dict[str, Any]:
     """Execute student Python code in a short-lived subprocess."""
     call_str = call or ""
-    use_expr = _looks_like_python_call(call_str)
+    uses_stdin = "input(" in code
+    use_expr = (not uses_stdin) and _looks_like_python_call(call_str)
 
     if use_expr:
         harness = (
@@ -34,7 +35,10 @@ def run_code(code: str, call: str = "", timeout_s: float = 3.0) -> dict[str, Any
         stdin_data = None
     else:
         harness = code
-        stdin_data = call_str if call_str else None
+        if call_str:
+            stdin_data = call_str if call_str.endswith("\n") else f"{call_str}\n"
+        else:
+            stdin_data = "\n" if uses_stdin else None
 
     with tempfile.TemporaryDirectory() as tmpdir:
         script_path = Path(tmpdir) / "student_run.py"

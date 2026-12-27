@@ -2980,12 +2980,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$mock$2e$ts__$5
 ;
 const FALLBACK_API_BASE_URL = 'http://127.0.0.1:8001';
 const REQUEST_TIMEOUTS_MS = {
-    diagnose: 130_000,
-    run: 15_000,
-    verify: 130_000
+    diagnose: 135_000,
+    run: 20_000,
+    verify: 135_000
 };
-const envApiBaseUrl = typeof __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$babel$2b$core$40$7$2e$2_9f8d0048b8f39afb162d6d790e01bbfd$2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"] !== 'undefined' ? ("TURBOPACK compile-time value", "http://127.0.0.1:8001") : undefined;
-const API_BASE_URL = (envApiBaseUrl || FALLBACK_API_BASE_URL).replace(/\/+$/, '');
+const API_BASE_URL = (__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$babel$2b$core$40$7$2e$2_9f8d0048b8f39afb162d6d790e01bbfd$2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_BASE_URL || FALLBACK_API_BASE_URL).replace(/\/+$/, '');
 class ApiError extends Error {
     kind;
     constructor(kind, message){
@@ -3042,17 +3041,17 @@ async function postJson(path, body, timeoutMs) {
     }
     return payload;
 }
-async function diagnose(code, mock) {
+async function diagnose(code, mock, options) {
     if (mock) return (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$mock$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["mockDiagnose"])(code);
     const body = {
-        problem_id: 'custom',
-        task: 'Diagnose the misconception in this Python snippet.',
+        problem_id: options?.problemId ?? 'custom',
+        task: options?.task ?? 'Diagnose the misconception in this Python snippet.',
         code,
-        pattern: '',
-        call: '',
-        actual: '',
-        expected: '',
-        trace: ''
+        pattern: options?.pattern ?? '',
+        call: options?.call ?? '',
+        actual: options?.actual ?? '',
+        expected: options?.expected ?? '',
+        trace: options?.trace ?? ''
     };
     const payload = await postJson('/diagnose', body, REQUEST_TIMEOUTS_MS.diagnose);
     if (!isDiagnosis(payload)) {
@@ -3060,11 +3059,11 @@ async function diagnose(code, mock) {
     }
     return payload;
 }
-async function runCode(code, input, mock) {
-    if (mock) return (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$mock$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["mockRun"])(code, input);
+async function runCode(code, call, mock) {
+    if (mock) return (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$mock$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["mockRun"])(code, call);
     const body = {
         code,
-        call: input
+        call
     };
     const payload = await postJson('/run', body, REQUEST_TIMEOUTS_MS.run);
     if (!isRunResult(payload)) {
